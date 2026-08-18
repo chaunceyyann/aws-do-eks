@@ -1,0 +1,34 @@
+# A single Pod. This is the smallest thing Kubernetes can run.
+# You do not apply this to eks-inference-workshop.
+# Read it first. Apply it later only against eks-learn-lab.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-learn
+  namespace: default
+  labels:
+    app: hello-learn
+    purpose: learning
+spec:
+  containers:
+    - name: web
+      # public demo image; prints the request path
+      image: hashicorp/http-echo:1.0.0
+      args: ["-text=hello from eks-learn-lab"]
+      ports:
+        - containerPort: 5678
+---
+# A Service gives the Pod a stable name inside the cluster.
+# Other Pods can call http://hello-learn:5678
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-learn
+  namespace: default
+spec:
+  selector:
+    app: hello-learn
+  ports:
+    - port: 5678
+      targetPort: 5678
+  type: ClusterIP

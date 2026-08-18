@@ -1,0 +1,34 @@
+# Learning lab cluster. Distinct from eks-inference-workshop.
+# Do not create this until you understand the cost note in docs/LEARNING-EKS.md.
+# desiredCapacity: 0 means "declare the node group, but start zero worker machines."
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: eks-learn-lab
+  version: "1.35"
+  region: us-west-2
+  tags:
+    purpose: learning
+    keep-separate-from: eks-inference-workshop
+
+availabilityZones:
+  - us-west-2a
+  - us-west-2b
+
+iam:
+  withOIDC: true
+
+managedNodeGroups:
+  - name: learn-cpu
+    instanceType: t3.medium
+    instancePrefix: learn
+    privateNetworking: true
+    availabilityZones: ["us-west-2a", "us-west-2b"]
+    minSize: 0
+    desiredCapacity: 0
+    maxSize: 2
+    volumeSize: 20
+    iam:
+      withAddonPolicies:
+        ebs: true
