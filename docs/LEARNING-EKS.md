@@ -2,7 +2,9 @@
 
 Goal: understand the [Large Scale Inference on Amazon EKS](https://www.youtube.com/watch?v=g9XRhGhQhAE) video without copying its 40-node Inferentia setup.
 
-This is a lesson, not a product. Do not create or scale a cluster until the last section.
+This is a lesson, not a product. Do not create or scale an AWS cluster until the last section.
+
+Hands-on we already ran on a **local** cluster (not EKS): [HANDS-ON.md](HANDS-ON.md).
 
 ## Two names you must keep separate
 
