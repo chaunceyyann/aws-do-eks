@@ -1,0 +1,28 @@
+# Same app as hello-pod.yaml, but as a Deployment.
+# A Deployment keeps N copies running. If a Pod dies, it is replaced.
+# The Service in hello-pod.yaml still matches these Pods (label app=hello-learn).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-learn
+  namespace: default
+  labels:
+    app: hello-learn
+    purpose: learning
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-learn
+  template:
+    metadata:
+      labels:
+        app: hello-learn
+        purpose: learning
+    spec:
+      containers:
+        - name: web
+          image: hashicorp/http-echo:1.0.0
+          args: ["-text=hello from the learn lab"]
+          ports:
+            - containerPort: 5678
